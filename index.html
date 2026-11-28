@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma petite Réno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet de chantier franc et pratique, celui qu'on garde dans la poche du bleu de travail
+   IDEA: le panneau de chantier + la coupe de maison tracée au cordeau bleu
+   PICTURE: coupe de la maison en pierre (RDC, 1er, 2e sous rampants) qui se remplit niveau par niveau
+   COLOUR and TYPE: ardoise #25313c dominante, plâtre clair, bleu cordeau #1f5fbf, jaune chantier #f5c23a ; Barlow Condensed + Barlow
+   LAYOUT: bandeau ardoise pleine largeur avec onglets, puis vue active ; coupe + chiffres clés côte à côte, empilés sous 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ed,#13171b);--card:light-dark(#fff,#1b2127);--ink:light-dark(#1c232a,#ebe8e1);--mute:light-dark(#5d6670,#9aa4ad);
+--line:light-dark(#dcd7cc,#2d353d);--slate:#25313c;--blue:light-dark(#1f5fbf,#78a9f5);--yel:#f5c23a;--stone:light-dark(#d9d0c1,#3b3732);--stone2:light-dark(#c9bfae,#4a453e);--ok:light-dark(#2e7d4f,#6cc596);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+header{background:var(--slate);color:#fff;padding:20px max(4vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;max-width:1240px;margin:auto}
+h1{font-size:clamp(34px,6vw,50px);font-weight:700}
+h1 span{color:var(--yel)}
+.sub{color:#c3ccd4;font-size:15px}
+#st{font-size:13px;color:#c3ccd4}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:14px auto 0}
+nav a{flex:none;color:#dfe5ea;text-decoration:none;font:600 17px "Barlow Condensed",sans-serif;padding:12px 14px;border-bottom:4px solid transparent;min-height:44px}
+nav a[aria-current]{color:#fff;border-color:var(--yel)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 60px}
+section[hidden]{display:none}
+h2{font-size:32px;margin-bottom:6px}h3{font-size:22px}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.house svg{width:100%;height:auto;display:block}
+.kpis{display:grid;gap:14px;align-content:start}
+.big{font:700 clamp(36px,6vw,52px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.lbl{color:var(--mute);font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.bar i.over{background:var(--warn)}
+.alert{background:var(--yel);color:#1c232a;border-radius:10px;padding:12px 16px;font-weight:500}
+.alert b{font-weight:700}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px}
+ul.plain{list-style:none;padding:0;margin:8px 0 0}
+ul.plain li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.tag{font-size:13px;color:var(--mute);white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+button,.btn{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button.x{min-height:36px;width:36px;padding:0;border:0;background:none;color:var(--mute);font-size:20px}
+input,select{font:16px Barlow,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end;margin-bottom:18px}
+form.add label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.lots{display:grid;gap:0}
+.lot{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lot.h{font-size:13px;color:var(--mute);border:0;padding-bottom:4px}
+.lot input{text-align:right;min-height:40px}
+.lot .nm{font-weight:600}.lot .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.lot.tot{font-weight:700;border-top:2px solid var(--ink)}
+@media(max-width:700px){.lot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lot .nm{grid-column:1/-1}.lot.h{display:none}.lot [data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);text-align:left}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--slate);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{min-height:38px;border-radius:19px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--slate);color:#fff;border-color:var(--slate)}
+.phase{margin-top:22px}
+.phase h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.task{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.task input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--blue)}
+.task .t{flex:1}.task.done .t span{text-decoration:line-through;color:var(--mute)}
+.task .t small{display:block;color:var(--mute);font-size:13px}
+.dep{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dep small{display:block;color:var(--mute);font-size:13px}
+.buy{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px;width:100%}
+.buy input{width:auto;flex:1 1 120px}
+.empty{color:var(--mute);padding:16px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--slate);color:#fff;padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0004}
+#toast[hidden]{display:none}#toast button{background:var(--yel);border:0;color:#1c232a}
+.fill{transition:width .8s ease}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Ma petite <span>Réno</span></h1><div class="sub">Maison en pierre · Auray · 100 m² sur 3 niveaux</div></div>
+    <div id="st">Chargement…</div>
+  </div>
+  <nav id="nav">
+    <a href="#chantier">Chantier</a><a href="#budget">Budget</a><a href="#depenses">Dépenses</a><a href="#taches">Tâches</a><a href="#courses">Courses</a>
+  </nav>
+</header>
+<main>
+  <section id="v-chantier">
+    <div id="alerts"></div>
+    <div class="hero">
+      <div class="card house"><h3>Avancement par niveau</h3><div id="house"></div></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="row2">
+      <div class="card"><h3>Prochaines étapes</h3><ul class="plain" id="next"></ul></div>
+      <div class="card"><h3>Dernières dépenses</h3><ul class="plain" id="lastdep"></ul></div>
+    </div>
+  </section>
+
+  <section id="v-budget" hidden>
+    <h2>Budget par lot</h2>
+    <p class="lead">Les montants sont modifiables. « Dépensé » se calcule à partir de tes dépenses.</p>
+    <div class="seg" role="group" aria-label="Main d'œuvre"><button id="mo1">Avec main d'œuvre</button><button id="mo0">Matériel seul</button></div>
+    <div class="card lots" id="lots"></div>
+  </section>
+
+  <section id="v-depenses" hidden>
+    <h2>Dépenses</h2>
+    <p class="lead" id="deplead"></p>
+    <form class="add card" id="fdep">
+      <label>Poste<input id="dp" required placeholder="ex. Plaques BA13 hydro"></label>
+      <label>Montant (€)<input id="dm" type="number" step="0.01" min="0" required inputmode="decimal"></label>
+      <label>Lot<select id="dl"></select></label>
+      <label>Date<input id="dd" type="date"></label>
+      <label>Magasin<input id="do" placeholder="ex. Brico Dépôt Lorient"></label>
+      <button class="pri">Ajouter</button>
+    </form>
+    <div class="chips" id="depf"></div>
+    <div class="card" id="deps"></div>
+  </section>
+
+  <section id="v-taches" hidden>
+    <h2>Tâches et planning</h2>
+    <p class="lead">Ordre de priorité : chambres du 1er, puis 2e étage ; la cuisine vient en dernier.</p>
+    <div class="chips" id="quif"></div>
+    <div class="chips" id="pf"></div>
+    <div id="phases"></div>
+    <h3 style="margin-top:28px">Ajouter une tâche</h3>
+    <form class="add" id="ftask" style="margin-top:10px">
+      <label>Tâche<input id="tt" required></label>
+      <label>Étape<select id="tph"></select></label>
+      <label>Pièce<input id="tpi" list="pieces"></label>
+      <label>Qui<select id="tq"><option>Moi</option><option>Seb</option><option>Plombier</option><option>Max</option><option>Pro</option></select></label>
+      <label>Niveau<select id="tn"><option value="0">RDC</option><option value="1">1er</option><option value="2">2e</option></select></label>
+      <button class="pri">Ajouter</button>
+    </form>
+    <datalist id="pieces"></datalist>
+  </section>
+
+  <section id="v-courses" hidden>
+    <h2>Liste de courses</h2>
+    <p class="lead" id="clead"></p>
+    <form class="add card" id="fc">
+      <label>Article<input id="ct" required></label>
+      <label>Prix estimé (€)<input id="cp" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Lot<select id="cl"></select></label>
+      <label>Où<input id="co" placeholder="Magasin"></label>
+      <button class="pri">Ajouter</button>
+    </form>
+    <div class="card" id="cs"></div>
+  </section>
+</main>
+<div id="toast" hidden><span id="tmsg"></span><button id="tundo">Annuler</button></div>
+
+<script type="application/json" id="data">{"v":0,"devisVelux":"2026-12-02",
+"lots":[
+{"id":"elec","nom":"Électricité & VMC","mat":1850,"mo":1200,"note":"Tableau, prises, VMC, baie RJ45 · Seb"},
+{"id":"plomb","nom":"Plomberie & SdB 2e","mat":830,"mo":500,"note":"Receveur 80×80, vitres, faïence · étanchéité à chiffrer"},
+{"id":"velux","nom":"Velux","mat":2861.8,"mo":1200,"note":"Devis Castorama + kits isolation · pose avec Max"},
+{"id":"menu","nom":"Portes","mat":3750,"mo":0,"note":"Entrée + cuisine (pose à confirmer), porte SAS acoustique"},
+{"id":"sols","nom":"Sols","mat":770,"mo":0,"note":"Stratifié 1er, sous-couche 2e · ragréage SdB, plinthes à chiffrer"},
+{"id":"placo","nom":"Placo & isolation","mat":200,"mo":0,"note":"Laine de roche 45 m² · placo acoustique et hydro à chiffrer"},
+{"id":"peint","nom":"Peinture","mat":190,"mo":0,"note":"Enduit, fenêtres · reste de la maison à chiffrer"},
+{"id":"chauf","nom":"Insert & chauffage","mat":5590,"mo":0,"note":"Insert + tubage, désembouage, purgeur, chaudière"},
+{"id":"poutres","nom":"Poutres du séjour","mat":450,"mo":0,"note":"Ponçage + sablage"},
+{"id":"cuis","nom":"Cuisine","mat":0,"mo":0,"note":"IKEA, carrelage, rehausse plafond · à chiffrer"},
+{"id":"cell","nom":"Cellier / WC","mat":0,"mo":0,"note":"Rangements, machine à laver · à chiffrer"},
+{"id":"outil","nom":"Outillage","mat":260,"mo":0,"note":"Ponceuse girafe, meuleuse"}],
+"dep":[
+{"id":"d1","date":"","lot":"peint","poste":"Enduit chambres 1er (5 pots)","montant":125,"ou":""},
+{"id":"d2","date":"","lot":"elec","poste":"Matériel élec + VMC","montant":1500,"ou":""},
+{"id":"d3","date":"","lot":"outil","poste":"Ponceuse girafe","montant":130,"ou":"Amazon"},
+{"id":"d4","date":"","lot":"outil","poste":"Meuleuse","montant":130,"ou":""},
+{"id":"d5","date":"","lot":"sols","poste":"Stratifié chambres 1er","montant":400,"ou":""},
+{"id":"d6","date":"","lot":"peint","poste":"Peinture fenêtres","montant":65,"ou":""},
+{"id":"d7","date":"","lot":"plomb","poste":"Matériel plomberie","montant":50,"ou":""},
+{"id":"d8","date":"","lot":"plomb","poste":"Vitres + porte vitrée douche","montant":250,"ou":""},
+{"id":"iauzoio","poste":"Avance porte entree","montant":1000,"lot":"menu","date":"2026-11-28","ou":"Jacky"}],
+"phases":["Chambres du 1er","Électricité & VMC","2e étage","Séjour & chauffage","Cuisine & RDC"],
+"taches":[
+{"id":"t1","t":"Enduire et poncer les murs","ph":0,"pi":"Chambres 1er","q":"Moi","n":1,"ok":false},
+{"id":"t2","t":"Peindre murs, plafonds et fenêtres","ph":0,"pi":"Chambres 1er","q":"Moi","n":1,"ok":false},
+{"id":"t3","t":"Sous-couche acoustique + stratifié (sans ragréage)","ph":0,"pi":"Chambres 1er","q":"Moi","n":1,"ok":false},
+{"id":"t4","t":"Poser les plinthes","ph":0,"pi":"Chambres 1er","q":"Moi","n":1,"ok":false},
+{"id":"t5","t":"Changer prises et interrupteurs","ph":0,"pi":"Chambres 1er","q":"Moi","n":1,"ok":false},
+{"id":"t6","t":"Finir le tableau (interdifférentiels, disjoncteurs)","ph":1,"pi":"Cellier / WC","q":"Seb","n":0,"ok":false},
+{"id":"t7","t":"Raccorder la terre aux étages","ph":1,"pi":"Toute la maison","q":"Seb","n":1,"ok":false},
+{"id":"t8","t":"Passer fourreaux et câbles","ph":1,"pi":"Toute la maison","q":"Moi","n":1,"ok":false},
+{"id":"t9","t":"Nouveau départ 4 prises du studio","ph":1,"pi":"Studio 2e","q":"Seb","n":2,"ok":false},
+{"id":"t10","t":"Baie de brassage fibre + prises RJ45","ph":1,"pi":"Toute la maison","q":"Moi","n":0,"ok":false},
+{"id":"t11","t":"VMC hygro simple flux : caisson, gaines, rejet toiture","ph":1,"pi":"Combles","q":"Moi","n":2,"ok":false},
+{"id":"t12","t":"Commander les velux (devis Castorama)","ph":2,"pi":"Toiture","q":"Moi","n":2,"ok":false},
+{"id":"t13","t":"Poser les velux + kits isolation","ph":2,"pi":"Toiture","q":"Max","n":2,"ok":false},
+{"id":"t14","t":"Souffler la laine de roche (45 m²)","ph":2,"pi":"Combles","q":"Moi","n":2,"ok":false},
+{"id":"t15","t":"SAS du studio : cloison acoustique + porte acoustique","ph":2,"pi":"Studio 2e","q":"Moi","n":2,"ok":false},
+{"id":"t16","t":"Placo acoustique chambre et studio","ph":2,"pi":"Studio 2e","q":"Moi","n":2,"ok":false},
+{"id":"t17","t":"Portes coulissantes japonaises chambre 3 / studio","ph":2,"pi":"Chambre 3","q":"Moi","n":2,"ok":false},
+{"id":"t18","t":"Ragréage du sol","ph":2,"pi":"SdB 2e","q":"Moi","n":2,"ok":false},
+{"id":"t19","t":"Étanchéité sol et murs + placo hydro","ph":2,"pi":"SdB 2e","q":"Moi","n":2,"ok":false},
+{"id":"t20","t":"Receveur 80×80 face à la porte + parois vitrées","ph":2,"pi":"SdB 2e","q":"Moi","n":2,"ok":false},
+{"id":"t21","t":"Raccordements eau et évacuation","ph":2,"pi":"SdB 2e","q":"Plombier","n":2,"ok":false},
+{"id":"t22","t":"Faïence, meuble et porte étroite","ph":2,"pi":"SdB 2e","q":"Moi","n":2,"ok":false},
+{"id":"t23","t":"Sous-couche + stratifié","ph":2,"pi":"Chambre 3","q":"Moi","n":2,"ok":false},
+{"id":"t24","t":"Peinture du 2e","ph":2,"pi":"Chambre 3","q":"Moi","n":2,"ok":false},
+{"id":"t25","t":"Poncer et sabler les poutres","ph":3,"pi":"Séjour","q":"Moi","n":0,"ok":false},
+{"id":"t26","t":"Placo entre les poutres","ph":3,"pi":"Séjour","q":"Moi","n":0,"ok":false},
+{"id":"t27","t":"Insert + tubage + chapeau pare-pluie","ph":3,"pi":"Séjour","q":"Pro","n":0,"ok":false},
+{"id":"t28","t":"Désembouage et purge des radiateurs","ph":3,"pi":"Toute la maison","q":"Pro","n":1,"ok":false},
+{"id":"t29","t":"Changer le purgeur, mise en route chaudière","ph":3,"pi":"Cellier / WC","q":"Pro","n":0,"ok":false},
+{"id":"t30","t":"Porte d'entrée + porte cuisine","ph":4,"pi":"Entrée","q":"Pro","n":0,"ok":false},
+{"id":"t31","t":"Rehausse du faux plafond","ph":4,"pi":"Cuisine","q":"Moi","n":0,"ok":false},
+{"id":"t32","t":"Carrelage au sol","ph":4,"pi":"Cuisine","q":"Moi","n":0,"ok":false},
+{"id":"t33","t":"Montage des meubles IKEA","ph":4,"pi":"Cuisine","q":"Moi","n":0,"ok":false},
+{"id":"t34","t":"Rangements + passage machine à laver","ph":4,"pi":"Cellier / WC","q":"Moi","n":0,"ok":false}],
+"courses":[
+{"id":"c1","t":"Receveur extra-plat 80×80","lot":"plomb","prix":130,"ou":"","ok":false},
+{"id":"c2","t":"Sous-couche acoustique 2e","lot":"sols","prix":370,"ou":"Brico Dépôt Lorient","ok":false},
+{"id":"c3","t":"Laine de roche à souffler + souffleuse","lot":"placo","prix":200,"ou":"","ok":false},
+{"id":"c4","t":"Kits isolation velux BDX/BBX","lot":"velux","prix":240,"ou":"","ok":false},
+{"id":"c5","t":"Faïence / carrelage SdB","lot":"plomb","prix":400,"ou":"","ok":false},
+{"id":"c6","t":"Porte acoustique du SAS","lot":"menu","prix":750,"ou":"","ok":false},
+{"id":"c7","t":"Plâtre Lutèce + enduit de rebouchage","lot":"placo","prix":0,"ou":"","ok":false},
+{"id":"c8","t":"Plinthes (≈ 83 ml)","lot":"sols","prix":0,"ou":"","ok":false},
+{"id":"c9","t":"Plaques de placo hydro SdB","lot":"placo","prix":0,"ou":"","ok":false}]}</script>
+
+<script>
+{
+const TPL='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/^<html([^>]*?)\sdata-theme="[^"]*"/,'<html$1');
+let S=JSON.parse(document.getElementById('data').textContent);
+let art=null,timer=null,undoSnap=null,undoT=null,buying=null;
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let withMO=ls.get('mpr-mo')!=='0',quiF='Tous',piF='Toutes',lotF='tous';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(Math.round((+n||0)*100)/100).toLocaleString('fr-FR',{maximumFractionDigits:0})+' €';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const lotName=id=>(S.lots.find(l=>l.id===id)||{}).nom||'—';
+const today=()=>new Date().toISOString().slice(0,10);
+const st=t=>{$('#st').textContent=t};
+
+function flush(){
+  const json=JSON.stringify(S).replace(/</g,'\\u003c');
+  const html=TPL.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  if(art){art.publish(html).then(()=>st('Enregistré')).catch(()=>st('Non enregistré (lecture seule ?)'));}
+  else{ls.set('mpr-state',JSON.stringify(S));st('Enregistré sur cet appareil');}
+}
+function save(){S.v=Date.now();st('Enregistrement…');clearTimeout(timer);timer=setTimeout(flush,1500);render();}
+function snap(msg){undoSnap=JSON.stringify(S);$('#tmsg').textContent=msg;$('#toast').hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>{$('#toast').hidden=true},6000);}
+$('#tundo').onclick=()=>{if(undoSnap){S=JSON.parse(undoSnap);undoSnap=null;$('#toast').hidden=true;save();}};
+
+const spent=id=>S.dep.filter(d=>d.lot===id).reduce((a,d)=>a+(+d.montant||0),0);
+const bud=l=>(+l.mat||0)+(withMO?(+l.mo||0):0);
+
+function house(){
+  const lv=[0,1,2].map(n=>{const t=S.taches.filter(x=>x.n===n);return t.length?t.filter(x=>x.ok).length/t.length:0});
+  const shapes=['60,300 340,300 340,220 60,220','60,220 340,220 340,140 60,140','60,140 60,118 200,40 340,118 340,140'];
+  const names=['RDC','1er','2e'],ly=[265,185,112];
+  const sh=shapes.map((p,i)=>`<clipPath id="c${i}"><polygon points="${p}"/></clipPath>
+   <polygon points="${p}" fill="url(#pierre)" stroke="var(--ink)" stroke-width="2"/>
+   <rect class="fill" clip-path="url(#c${i})" x="60" y="30" height="275" width="${(280*lv[i]).toFixed(1)}" fill="var(--blue)" opacity=".55"/>
+   <text x="356" y="${ly[i]}" font-size="20" font-weight="700" fill="var(--ink)" font-family="Barlow Condensed">${names[i]}</text>
+   <text x="356" y="${ly[i]+22}" font-size="17" fill="var(--mute)" font-family="Barlow">${Math.round(lv[i]*100)} %</text>`).join('');
+  return `<svg viewBox="0 0 440 320" role="img" aria-label="Coupe de la maison : RDC ${Math.round(lv[0]*100)} %, 1er ${Math.round(lv[1]*100)} %, 2e ${Math.round(lv[2]*100)} % des tâches faites">
+  <defs><pattern id="pierre" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="var(--stone)"/><path d="M0 10H40M20 0V10M0 10V20M40 10V20" stroke="var(--stone2)" stroke-width="1.5"/></pattern></defs>
+  <rect x="255" y="40" width="26" height="60" fill="var(--stone2)" stroke="var(--ink)" stroke-width="2"/>
+  ${sh}
+  <path d="M40 132 200 32 360 132" fill="none" stroke="var(--slate)" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="120" y="86" width="26" height="16" transform="rotate(-32 133 94)" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect x="226" y="72" width="26" height="16" transform="rotate(32 239 80)" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="20" y1="301" x2="420" y2="301" stroke="var(--ink)" stroke-width="3"/>
+  <rect x="80" y="250" width="34" height="50" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="160" y="160" width="40" height="34" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><rect x="250" y="160" width="40" height="34" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="220" y="240" width="40" height="34" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/></svg>`;
+}
+
+function renderHome(){
+  const tb=S.lots.reduce((a,l)=>a+bud(l),0),sp=S.dep.reduce((a,d)=>a+(+d.montant||0),0);
+  const nt=S.taches.length,nd=S.taches.filter(t=>t.ok).length;
+  const rest=S.courses.filter(c=>!c.ok).reduce((a,c)=>a+(+c.prix||0),0);
+  $('#house').innerHTML=house();
+  $('#kpis').innerHTML=`<div class="card"><div class="lbl">Dépensé</div><div class="big">${eur(sp)}</div>
+    <div class="bar"><i class="${sp>tb?'over':''}" style="width:${tb?Math.min(100,sp/tb*100):0}%"></i></div>
+    <div class="lbl" style="margin-top:6px">sur ${eur(tb)} budgétés ${withMO?'(main d\'œuvre comprise)':'(matériel seul)'}</div></div>
+    <div class="card"><div class="lbl">Tâches faites</div><div class="big">${nd} / ${nt}</div><div class="bar"><i style="width:${nt?nd/nt*100:0}%"></i></div></div>
+    <div class="card"><div class="lbl">Reste sur la liste de courses</div><div class="big">${eur(rest)}</div><div class="lbl">${S.courses.filter(c=>!c.ok&&!+c.prix).length} article(s) encore sans prix</div></div>`;
+  const vel=S.taches.find(t=>t.id==='t12');
+  const days=Math.ceil((new Date(S.devisVelux+'T23:59')-new Date())/864e5);
+  $('#alerts').innerHTML=vel&&!vel.ok&&days>=0?`<div class="alert" style="margin-bottom:18px"><b>Devis velux Castorama :</b> valable jusqu'au ${new Date(S.devisVelux).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} environ, ${days===0?'dernier jour':'plus que '+days+' jour'+(days>1?'s':'')}. 2 621,80 € TTC, fourniture seule.</div>`:'';
+  const nx=S.taches.filter(t=>!t.ok).sort((a,b)=>a.ph-b.ph).slice(0,5);
+  $('#next').innerHTML=nx.length?nx.map(t=>`<li><input type="checkbox" data-tk="${esc(t.id)}" aria-label="Fait" style="width:22px;height:22px;min-height:0;flex:none"><span style="flex:1">${esc(t.t)}<br><span class="tag">${esc(t.pi)} · ${esc(t.q)}</span></span></li>`).join(''):'<li class="empty">Tout est fait. Bravo !</li>';
+  const ld=[...S.dep].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+  $('#lastdep').innerHTML=ld.map(d=>`<li><span style="flex:1">${esc(d.poste)}<br><span class="tag">${esc(lotName(d.lot))}</span></span><span class="num">${eur(d.montant)}</span></li>`).join('')||'<li class="empty">Aucune dépense.</li>';
+}
+
+function renderBudget(){
+  $('#mo1').setAttribute('aria-pressed',withMO);$('#mo0').setAttribute('aria-pressed',!withMO);
+  let T={mat:0,mo:0,sp:0};
+  const rows=S.lots.map(l=>{const s=spent(l.id),b=bud(l);T.mat+=+l.mat||0;T.mo+=+l.mo||0;T.sp+=s;
+    return `<div class="lot"><div class="nm">${esc(l.nom)}<small>${esc(l.note)}</small>
+      <div class="bar"><i class="${b&&s>b?'over':''}" style="width:${b?Math.min(100,s/b*100):0}%"></i></div></div>
+      <div data-l="Matériel"><input type="number" min="0" step="1" value="${esc(l.mat)}" data-lot="${esc(l.id)}" data-k="mat" aria-label="Matériel ${esc(l.nom)}"></div>
+      <div data-l="Main d'œuvre"><input type="number" min="0" step="1" value="${esc(l.mo)}" data-lot="${esc(l.id)}" data-k="mo" aria-label="Main d'œuvre ${esc(l.nom)}"></div>
+      <div class="num" data-l="Dépensé">${eur(s)}</div>
+      <div class="num" data-l="Reste" style="color:${b-s<0?'var(--warn)':'inherit'}">${b?eur(b-s):'à chiffrer'}</div></div>`}).join('');
+  const tb=T.mat+(withMO?T.mo:0);
+  $('#lots').innerHTML=`<div class="lot h"><div>Lot</div><div class="num">Matériel</div><div class="num">Main d'œuvre</div><div class="num">Dépensé</div><div class="num">Reste</div></div>${rows}
+   <div class="lot tot"><div class="nm">Total ${withMO?'avec':'sans'} main d'œuvre : ${eur(tb)}</div><div class="num" data-l="Matériel">${eur(T.mat)}</div><div class="num" data-l="Main d'œuvre">${eur(T.mo)}</div><div class="num" data-l="Dépensé">${eur(T.sp)}</div><div class="num" data-l="Reste">${eur(tb-T.sp)}</div></div>`;
+}
+
+function lotOpts(sel){return S.lots.map(l=>`<option value="${esc(l.id)}"${l.id===sel?' selected':''}>${esc(l.nom)}</option>`).join('')}
+
+function renderDep(){
+  const tot=S.dep.reduce((a,d)=>a+(+d.montant||0),0);
+  $('#deplead').textContent=`${S.dep.length} dépenses · ${eur(tot)} au total`;
+  const used=[...new Set(S.dep.map(d=>d.lot))];
+  $('#depf').innerHTML=['tous',...used].map(id=>`<button data-lf="${esc(id)}" aria-pressed="${lotF===id}">${id==='tous'?'Tous les lots':esc(lotName(id))}</button>`).join('');
+  const list=S.dep.filter(d=>lotF==='tous'||d.lot===lotF).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const sub=list.reduce((a,d)=>a+(+d.montant||0),0);
+  $('#deps').innerHTML=(list.map(d=>`<div class="dep"><div>${esc(d.poste)}<small>${esc(lotName(d.lot))}${d.ou?' · '+esc(d.ou):''}${d.date?' · '+esc(new Date(d.date).toLocaleDateString('fr-FR')):''}</small></div><div class="num">${eur(d.montant)}</div><button class="x" data-dd="${esc(d.id)}" aria-label="Supprimer">×</button></div>`).join('')||'<div class="empty">Aucune dépense pour ce lot.</div>')+
+   (lotF!=='tous'?`<div class="dep" style="font-weight:700"><div>Sous-total</div><div class="num">${eur(sub)}</div><span></span></div>`:'');
+}
+
+function renderTasks(){
+  $('#quif').innerHTML=['Tous','Moi','Seb','Plombier','Max','Pro'].map(q=>`<button data-qf="${q}" aria-pressed="${quiF===q}">${q}</button>`).join('');
+  const ps=[...new Set(S.taches.map(t=>t.pi))];
+  $('#pf').innerHTML=['Toutes',...ps].map(p=>`<button data-pf="${esc(p)}" aria-pressed="${piF===p}">${p==='Toutes'?'Toutes les pièces':esc(p)}</button>`).join('');
+  $('#pieces').innerHTML=ps.map(p=>`<option value="${esc(p)}">`).join('');
+  $('#phases').innerHTML=S.phases.map((ph,i)=>{
+    const all=S.taches.filter(t=>t.ph===i),vis=all.filter(t=>(quiF==='Tous'||t.q===quiF)&&(piF==='Toutes'||t.pi===piF));
+    if(!vis.length)return '';
+    return `<div class="phase card"><h3><span>${i+1}. ${esc(ph)}</span><span class="tag">${all.filter(t=>t.ok).length}/${all.length}</span></h3>
+     ${vis.map(t=>`<div class="task${t.ok?' done':''}"><input type="checkbox" data-tk="${esc(t.id)}" ${t.ok?'checked':''} aria-label="Fait"><div class="t"><span>${esc(t.t)}</span><small>${esc(t.pi)} · ${esc(t.q)}</small></div><button class="x" data-td="${esc(t.id)}" aria-label="Supprimer">×</button></div>`).join('')}</div>`}).join('')||'<div class="empty">Aucune tâche pour ce filtre.</div>';
+}
+
+function renderCourses(){
+  const todo=S.courses.filter(c=>!c.ok),done=S.courses.filter(c=>c.ok);
+  $('#clead').textContent=`${todo.length} à acheter · ${eur(todo.reduce((a,c)=>a+(+c.prix||0),0))} estimés. « Acheté » ajoute l'achat à tes dépenses.`;
+  const item=c=>`<div class="dep" style="grid-template-columns:minmax(0,1fr) auto auto;${c.ok?'opacity:.6':''}"><div>${c.ok?'<s>'+esc(c.t)+'</s>':esc(c.t)}<small>${esc(lotName(c.lot))}${c.ou?' · '+esc(c.ou):''}</small></div>
+   <div class="num">${+c.prix?eur(c.prix):'prix ?'}</div>
+   ${c.ok?`<button class="x" data-cd="${esc(c.id)}" aria-label="Supprimer">×</button>`:`<button data-cb="${esc(c.id)}">Acheté</button>`}
+   ${buying===c.id?`<form class="buy" data-bf="${esc(c.id)}" style="grid-column:1/-1"><input type="number" step="0.01" min="0" required value="${+c.prix||''}" placeholder="Prix payé" aria-label="Prix payé" inputmode="decimal"><input value="${esc(c.ou)}" placeholder="Magasin" aria-label="Magasin"><button class="pri">Valider</button><button type="button" data-cx="1">Annuler</button></form>`:''}</div>`;
+  $('#cs').innerHTML=(todo.map(item).join('')||'<div class="empty">Rien à acheter pour l\'instant.</div>')+(done.length?'<h3 style="margin-top:18px">Déjà acheté</h3>'+done.map(item).join(''):'');
+}
+
+function render(){
+  renderHome();renderBudget();renderDep();renderTasks();renderCourses();
+  const sel=$('#dl').value,sel2=$('#cl').value;
+  $('#dl').innerHTML=lotOpts(sel);$('#cl').innerHTML=lotOpts(sel2);
+  $('#tph').innerHTML=S.phases.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('');
+}
+
+const views=['chantier','budget','depenses','taches','courses'];
+function route(){
+  let v=location.hash.slice(1);if(!views.includes(v))v=ls.get('mpr-tab')||'chantier';
+  views.forEach(x=>{$('#v-'+x).hidden=x!==v});
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  ls.set('mpr-tab',v);
+}
+window.addEventListener('hashchange',route);
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.tk){const k=S.taches.find(x=>x.id===t.dataset.tk);if(k){k.ok=t.checked;save();}}
+  if(t.dataset.lot){const l=S.lots.find(x=>x.id===t.dataset.lot);if(l){l[t.dataset.k]=Math.max(0,+t.value||0);save();}}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='mo1'||b.id==='mo0'){withMO=b.id==='mo1';ls.set('mpr-mo',withMO?'1':'0');render();}
+  else if(d.lf){lotF=d.lf;renderDep();}
+  else if(d.qf){quiF=d.qf;renderTasks();}
+  else if(d.pf){piF=d.pf;renderTasks();}
+  else if(d.dd){snap('Dépense supprimée');S.dep=S.dep.filter(x=>x.id!==d.dd);save();}
+  else if(d.td){snap('Tâche supprimée');S.taches=S.taches.filter(x=>x.id!==d.td);save();}
+  else if(d.cd){snap('Article supprimé');S.courses=S.courses.filter(x=>x.id!==d.cd);save();}
+  else if(d.cb){buying=d.cb;renderCourses();const f=document.querySelector('[data-bf] input');if(f)f.focus();}
+  else if(d.cx){buying=null;renderCourses();}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='fdep'){S.dep.push({id:uid(),poste:$('#dp').value.trim(),montant:+$('#dm').value||0,lot:$('#dl').value,date:$('#dd').value,ou:$('#do').value.trim()});f.reset();$('#dd').value=today();save();}
+  else if(f.id==='ftask'){S.taches.push({id:uid(),t:$('#tt').value.trim(),ph:+$('#tph').value,pi:$('#tpi').value.trim()||'Toute la maison',q:$('#tq').value,n:+$('#tn').value,ok:false});$('#tt').value='';save();}
+  else if(f.id==='fc'){S.courses.push({id:uid(),t:$('#ct').value.trim(),prix:+$('#cp').value||0,lot:$('#cl').value,ou:$('#co').value.trim(),ok:false});f.reset();save();}
+  else if(f.dataset.bf){const c=S.courses.find(x=>x.id===f.dataset.bf);if(c){const [p,o]=f.querySelectorAll('input');c.ok=true;c.prix=+p.value||0;c.ou=o.value.trim();
+    S.dep.push({id:uid(),poste:c.t,montant:c.prix,lot:c.lot,date:today(),ou:c.ou});buying=null;save();}}
+});
+
+$('#dd').value=today();
+route();render();
+(window.claude&&window.claude.use?window.claude.use('artifact'):Promise.resolve(null)).then(a=>{art=a;
+  if(a){st('Synchronisé');}
+  else{const l=ls.get('mpr-state');if(l){try{const o=JSON.parse(l);if((o.v||0)>(S.v||0)){S=o;render();}}catch(e){}}st('Mode local : sauvegarde sur cet appareil');}
+}).catch(()=>st('Mode local : sauvegarde sur cet appareil'));
+}
+</script>
+</body>
+</html>
