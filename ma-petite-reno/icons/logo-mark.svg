@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ma petite Réno">
+  <title>Ma petite Réno</title>
+  <defs>
+    <clipPath id="mur"><rect x="136" y="250" width="240" height="166"/></clipPath>
+    <linearGradient id="casque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd457"/><stop offset="1" stop-color="#eaa915"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#25313c"/>
+  <!-- ombre au sol -->
+  <ellipse cx="256" cy="424" rx="150" ry="14" fill="#1a232b"/>
+  <!-- mur en pierre -->
+  <rect x="136" y="250" width="240" height="166" fill="#ddd3c3"/>
+  <g clip-path="url(#mur)" fill="none" stroke="#bfb19b" stroke-width="5" stroke-linecap="round">
+    <path d="M136 292H376M136 334H376M136 376H376"/>
+    <path d="M176 250V292M256 250V292M336 250V292M216 292V334M296 292V334M176 334V376M336 334V376M216 376V416M296 376V416"/>
+  </g>
+  <rect x="136" y="250" width="240" height="166" fill="none" stroke="#1a232b" stroke-width="8"/>
+  <!-- toit en ardoise -->
+  <path d="M104 268 256 150 408 268Z" fill="#3d5061" stroke="#1a232b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M150 232H362M196 196H316" stroke="#4f6577" stroke-width="6" stroke-linecap="round"/>
+  <!-- oeil ouvert -->
+  <rect x="172" y="280" width="62" height="58" rx="10" fill="#fff" stroke="#1a232b" stroke-width="7"/>
+  <circle cx="210" cy="306" r="13" fill="#1a232b"/><circle cx="215" cy="301" r="4" fill="#fff"/>
+  <!-- clin d'oeil -->
+  <rect x="278" y="280" width="62" height="58" rx="10" fill="#1f5fbf" stroke="#1a232b" stroke-width="7"/>
+  <path d="M291 312Q309 296 327 312" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <!-- porte sourire -->
+  <path d="M226 416V376Q226 352 256 352Q286 352 286 376V416Z" fill="#1f5fbf" stroke="#1a232b" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="275" cy="388" r="5" fill="#f5c23a"/>
+  <!-- casque de chantier posé de travers -->
+  <g transform="translate(268 150) rotate(-14)">
+    <path d="M-78 2A78 72 0 0 1 78 2Z" fill="url(#casque)" stroke="#1a232b" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-12 -64Q0 -72 12 -64V0H-12Z" fill="#ffe08a" stroke="#1a232b" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="-104" y="-4" width="208" height="22" rx="11" fill="#f5c23a" stroke="#1a232b" stroke-width="8"/>
+  </g>
+  <!-- étincelle -->
+  <path d="M392 120l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#f5c23a"/>
+</svg>
